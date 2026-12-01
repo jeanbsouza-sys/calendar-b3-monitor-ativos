@@ -1,6 +1,6 @@
 {
   "formato": 1,
-  "atualizado": "2026-11-17",
+  "atualizado": "2026-12-01",
   "anos": {
     "2026": {
       "fonte": "B3 - Ofício Circular 003/2026-VNC (08/01/2026) e errata 041/2026-VNC",
@@ -22,6 +22,26 @@
       ],
       "aberturaTardia": [
         { "data": "2026-02-18", "abre": "13:00", "nome": "Quarta-feira de Cinzas" }
+      ]
+    },
+    "2027": {
+      "fonte": "B3 - calendário de feriados de 2027 (Ofício Circular de 17/11/2026, divulgado em 18/11/2026)",
+      "semPregao": [
+        { "data": "2027-01-01", "nome": "Confraternização Universal" },
+        { "data": "2027-02-08", "nome": "Carnaval" },
+        { "data": "2027-02-09", "nome": "Carnaval" },
+        { "data": "2027-03-26", "nome": "Sexta-feira Santa" },
+        { "data": "2027-04-21", "nome": "Tiradentes" },
+        { "data": "2027-05-27", "nome": "Corpus Christi" },
+        { "data": "2027-09-07", "nome": "Independência do Brasil" },
+        { "data": "2027-10-12", "nome": "Nossa Senhora Aparecida" },
+        { "data": "2027-11-02", "nome": "Finados" },
+        { "data": "2027-11-15", "nome": "Proclamação da República" },
+        { "data": "2027-12-24", "nome": "Véspera de Natal" },
+        { "data": "2027-12-31", "nome": "Véspera de Ano Novo" }
+      ],
+      "aberturaTardia": [
+        { "data": "2027-02-10", "abre": "13:00", "nome": "Quarta-feira de Cinzas" }
       ]
     }
   }

@@ -8,7 +8,15 @@ Arquivo público com os dias **sem pregão** da B3, lido pelo app Monitor de Ati
   ano atual ainda não tiver sido importado. Quando encontra um ano novo e válido, importa e usa no lugar do
   calendário calculado (que continua como reserva, junto com a detecção automática de dia sem pregão).
 
-## Como atualizar (quando a B3 divulgar o calendário do ano seguinte, normalmente em dezembro)
+## Atualização automática
+Todo dia 1º e 10 de dezembro, o GitHub Actions (`.github/workflows/ano-seguinte.yml`) verifica se o ano seguinte já
+está no arquivo. Se não estiver, gera uma **projeção** com a biblioteca [bizdays](https://wilsonfreitas.github.io/python-bizdays/)
+(calendário B3), grava com `"provisorio": true` e abre um **aviso (issue)** pedindo para conferir com o Ofício
+Circular da B3. Um ano que já está no arquivo nunca é sobrescrito.
+
+Para testar sem gravar: aba **Actions › Calendário do ano seguinte › Run workflow**, com "Só simular" marcado.
+
+## Como atualizar à mão (quando a B3 divulgar o calendário do ano seguinte, normalmente em dezembro)
 1. Ler o Ofício Circular da B3 "Calendário de feriados em AAAA" (b3.com.br › Notícias / Ofícios e Comunicados).
 2. Em `anos`, acrescentar o ano novo **sem apagar os anteriores**:
    - `semPregao`: todos os dias **úteis** sem sessão de negociação no segmento Listado (data `AAAA-MM-DD` e nome).
