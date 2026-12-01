@@ -74,8 +74,13 @@ def main():
         print(f"{ano} já está no calendário: nada a fazer.")
         return
     from bizdays import Calendar
-    cal = Calendar.load("B3")
-    novo = gerar(ano, lambda d: cal.isbizday(d))
+    cal = Calendar.load(name="B3")
+    if hasattr(cal, "isbizday"):
+        util = lambda d: bool(cal.isbizday(d))
+    else:  # versões que só têm a lista de feriados
+        fer = {h if isinstance(h, dt.date) else dt.date.fromisoformat(str(h)[:10]) for h in cal.holidays}
+        util = lambda d: d.weekday() < 5 and d not in fer
+    novo = gerar(ano, util)
     if len(novo["semPregao"]) < 8:
         sys.exit(f"Só {len(novo['semPregao'])} dias sem pregão em {ano}: parece errado, não gravei.")
     print(json.dumps({str(ano): novo}, ensure_ascii=False, indent=2))
